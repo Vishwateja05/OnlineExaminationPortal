@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Examination Portal — Create Exam</title>
+  <meta name="description" content="Exam creation page for Online Examination Portal" />
+  <style>
+    :root{
+      --bg: #f8fafc;
+      --card: #fff;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body{
+      margin:0;
+      padding:0;
+      background-color:var(--bg);
+      color:#0f172a;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 32px;
+      background-color:var(--card);
+      border-bottom:1px solid var(--border);
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:20px;
+      color:var(--accent);
+    }
+
+    nav a{
+      margin-left:20px;
+      text-decoration:none;
+      color:#1f2937;
+      font-weight:500;
+      transition:color 0.2s ease;
+    }
+    nav a:hover{color:var(--accent)}
+
+    .container{
+      max-width:800px;
+      margin:32px auto;
+      background:var(--card);
+      padding:28px;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    h1{
+      margin-top:0;
+      font-size:24px;
+      margin-bottom:12px;
+    }
+
+    .muted{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+    form{
+      display:grid;
+      gap:16px;
+    }
+
+    label{display:block;margin-bottom:6px;font-weight:500}
+
+    input[type="text"], input[type="number"], input[type="datetime-local"], textarea, select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      font-size:15px;
+      outline:none;
+      transition:border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    textarea{resize:vertical;min-height:80px}
+
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      background:linear-gradient(90deg,var(--accent),#1e40af);
+      color:white;
+      font-weight:600;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition:background 0.3s ease;
+    }
+
+    .btn:hover{opacity:0.95}
+
+    .footer{text-align:center;margin-top:20px;font-size:14px;color:var(--muted)}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span>📝</span>
+      Online Examination Portal
+    </div>
+    <nav>
+      <a href="online_examination_login.html">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Create a New Exam</h1>
+    <p class="muted">Fill in the details below to create a new exam for your students.</p>
+
+    <form id="examForm">
+      <div>
+        <label for="examTitle">Exam Title</label>
+        <input type="text" id="examTitle" name="examTitle" placeholder="e.g. Midterm Mathematics" required>
+      </div>
+
+      <div>
+        <label for="examDescription">Exam Description</label>
+        <textarea id="examDescription" name="examDescription" placeholder="Brief description of the exam" required></textarea>
+      </div>
+
+      <div>
+        <label for="examDate">Exam Date & Time</label>
+        <input type="datetime-local" id="examDate" name="examDate" required>
+      </div>
+
+      <div>
+        <label for="duration">Duration (in minutes)</label>
+        <input type="number" id="duration" name="duration" min="1" placeholder="e.g. 90" required>
+      </div>
+
+      <div>
+        <label for="totalMarks">Total Marks</label>
+        <input type="number" id="totalMarks" name="totalMarks" min="1" placeholder="e.g. 100" required>
+      </div>
+
+      <div>
+        <label for="examType">Exam Type</label>
+        <select id="examType" name="examType" required>
+          <option value="mcq">Multiple Choice Questions</option>
+          <option value="subjective">Subjective Questions</option>
+          <option value="mixed">Mixed Type</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Create Exam</button>
+    </form>
+
+    <div class="footer">After creating the exam, you'll be able to add questions.</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('examForm');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const examTitle = document.getElementById('examTitle').value.trim();
+      const examDescription = document.getElementById('examDescription').value.trim();
+      const examDate = document.getElementById('examDate').value;
+      const duration = document.getElementById('duration').value;
+      const totalMarks = document.getElementById('totalMarks').value;
+      const examType = document.getElementById('examType').value;
+
+      if(!examTitle || !examDescription || !examDate || !duration || !totalMarks || !examType){
+        alert('Please fill all fields before submitting.');
+        return;
+      }
+
+      alert('Exam Created Successfully!\n\nTitle: ' + examTitle + '\nDate: ' + examDate + '\nDuration: ' + duration + ' mins\nTotal Marks: ' + totalMarks + '\nType: ' + examType);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

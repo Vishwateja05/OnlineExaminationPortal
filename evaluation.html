@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination Portal — Evaluation</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --muted: #6b7280;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #1f2937;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: var(--card);
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: #f0f9ff;
+    }
+
+    .score {
+      font-size: 40px;
+      font-weight: bold;
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+
+    .feedback {
+      font-size: 16px;
+      color: #374151;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: linear-gradient(90deg, var(--accent), #1e40af);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 16px;
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📊 Online Examination Portal</div>
+  <nav>
+    <a href="timer.html">Back to Timer</a>
+    <a href="exam_creation.html">Exam Creation</a>
+    <a href="online_examination_login.html">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Exam Evaluation</h1>
+  <p class="muted">Here are your results for the attempted exam.</p>
+
+  <div class="result-box">
+    <div class="score" id="score">0 / 3</div>
+    <div class="feedback" id="feedback">Your performance will be displayed here.</div>
+  </div>
+
+  <a href="exam_creation.html" class="btn">Create Another Exam</a>
+</div>
+
+<footer>
+  © 2025 Online Examination Portal. All rights reserved.
+</footer>
+
+<script>
+  // Dummy evaluation logic
+  // In a real app, this data would come from the timer page or server
+  const params = new URLSearchParams(window.location.search);
+  const score = params.get("score") || 0;
+  const total = 3;
+
+  document.getElementById("score").textContent = `${score} / ${total}`;
+
+  let feedback = "";
+  if (score == total) {
+    feedback = "Excellent! You got all answers correct!";
+  } else if (score >= 2) {
+    feedback = "Good job! You passed the exam.";
+  } else {
+    feedback = "Needs improvement. Better luck next time.";
+  }
+
+  document.getElementById("feedback").textContent = feedback;
+</script>
+
+</body>
+</html>
